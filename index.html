@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Ledger: The Year of Mike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2e8d2; --paper2:#eadcc0; --ink:#1d1d1d; --red:#b5121b;
+  --ffblue:#15429e; --ffgreen:#42ab4e; --rule:#1d1d1d;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:8.5in 11in;margin:0}
+html,body{background:#555}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--ink)}
+.page{width:816px;height:1056px;margin:24px auto;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  background-image:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.2px),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.04));
+  background-size:5px 5px,100% 100%;padding:34px 40px 30px}
+@media print{html,body{background:none}.page{margin:0;break-after:page;box-shadow:none}}
+.frame{position:absolute;inset:16px;border:1.5px solid var(--rule);pointer-events:none}
+.frame::after{content:"";position:absolute;inset:4px;border:.6px solid var(--rule)}
+
+/* brand band */
+.band{display:flex;align-items:center;justify-content:space-between;background:var(--ffblue);color:#fff;
+  font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 12px;border-bottom:3px solid var(--ffgreen)}
+.band img{height:24px;display:block}
+.band .gr{color:#bfe8c4}
+
+/* masthead */
+.mast{text-align:center;border-bottom:3px double var(--rule);padding:6px 0 4px}
+.mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:80px;line-height:.95;letter-spacing:.02em}
+.mast h1 span{color:var(--red)}
+.dateline{display:flex;justify-content:space-between;font-family:'Libre Franklin',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);padding:4px 2px;margin-top:6px}
+.mast .tag{font-style:italic;font-size:12.5px;margin-top:3px}
+
+.kicker{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.hed{font-family:'Playfair Display',serif;font-weight:900;line-height:.92}
+.cover-hed{font-size:76px;text-align:center;margin:8px 0 2px;letter-spacing:-.01em;white-space:nowrap}
+.cover-dek{text-align:center;font-style:italic;font-size:16px;margin-bottom:8px}
+
+.art{position:relative;border:1.5px solid var(--rule);padding:5px;background:var(--paper2);width:fit-content;margin:0 auto}
+.art img{display:block;height:466px;width:auto}
+.stamp{position:absolute;right:18px;top:14px;transform:rotate(-9deg);border:5px solid var(--red);color:var(--red);
+  font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:30px;letter-spacing:.04em;line-height:1;
+  padding:10px 14px 8px;text-align:center;background:rgba(242,232,210,.82);box-shadow:0 0 0 3px rgba(242,232,210,.82);
+  mix-blend-mode:multiply}
+.stamp small{display:block;font-size:11px;letter-spacing:.12em;margin-top:4px;text-transform:uppercase}
+
+.blurbs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px}
+.blurb{padding:6px 9px 7px;border-right:1px solid var(--rule);font-size:11.6px;line-height:1.28}
+.blurb:last-child{border-right:0}
+.blurb b{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.blurb .n{font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:var(--red);line-height:1;display:block;margin-bottom:2px}
+
+.quotebar{margin-top:8px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:10px 16px}
+.quotebar .q{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:15.5px;line-height:1.2}
+.quotebar .qm{font-family:'Playfair Display',serif;font-size:64px;line-height:.6;color:var(--red);font-weight:900}
+.quotebar .who{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#bfe8c4;margin-top:5px;font-style:normal}
+
+/* interior */
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:'Libre Franklin',sans-serif;
+  font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:4px}
+.runhead .l{color:var(--red)}
+.folio{position:absolute;bottom:24px;left:40px;right:40px;display:flex;justify-content:space-between;
+  font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid var(--rule);padding-top:4px}
+.p2hed{font-size:58px;margin:12px 0 4px}
+.dek{font-style:italic;font-size:16.5px;line-height:1.3;margin-bottom:8px}
+.byline{font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0;margin-bottom:10px}
+.cols{column-count:2;column-gap:22px;column-rule:1px solid var(--rule);font-size:12.9px;line-height:1.42;text-align:justify;hyphens:auto}
+.cols p{margin-bottom:7px;text-indent:1.1em}
+.cols p.first{text-indent:0}
+.cols p.first::first-letter{font-family:'Playfair Display',serif;font-weight:900;float:left;font-size:52px;line-height:.85;padding:4px 6px 0 0;color:var(--red)}
+.pull{break-inside:avoid;border-top:3px solid var(--red);border-bottom:3px solid var(--red);margin:6px 0 10px;padding:8px 2px;text-align:center}
+.pull p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:21px;line-height:1.15;text-indent:0!important;text-align:center;margin:0}
+.pull .who{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+
+.tape{margin-top:12px;border:2px solid var(--rule);background:var(--paper2)}
+.tape h3{background:var(--ink);color:var(--paper);font-family:'Playfair Display',serif;font-weight:900;font-size:22px;text-align:center;padding:4px 0 3px;letter-spacing:.04em}
+.tape h3 span{color:#ff6b6b}
+.tape table{width:100%;border-collapse:collapse;font-size:12.6px}
+.tape th{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-bottom:2px solid var(--rule)}
+.tape th.mike{color:var(--red)} .tape th.andy{color:var(--ffblue)}
+.tape td{padding:3.2px 8px;border-bottom:1px solid rgba(29,29,29,.35);vertical-align:top}
+.tape td.lab{text-align:center;font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;width:22%;background:rgba(29,29,29,.06)}
+.tape td.m{text-align:right;width:39%} .tape td.a{width:39%}
+.tape tr:last-child td{border-bottom:0}
+.tape .edge{font-weight:700}
+
+/* page 3 */
+.p3hed{font-size:64px;margin:12px 0 2px;text-align:center}
+.p3dek{text-align:center;font-style:italic;font-size:15px;margin-bottom:10px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sc{border:2px solid var(--rule);padding:9px 10px 10px;background:var(--paper2);position:relative}
+.sc .if{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.sc .score{font-family:'Playfair Display',serif;font-weight:900;font-size:50px;line-height:1;margin:4px 0 2px}
+.sc .what{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.sc p{font-size:12.4px;line-height:1.35}
+.sc.m{border-color:var(--red)} .sc.m .score,.sc.m .if{color:var(--red)}
+.sc.a .score,.sc.a .if{color:var(--ffblue)}
+.sc.o .score,.sc.o .if{color:#2f7a38}
+
+.road{margin-top:12px;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:8px 0 9px}
+.road h4,.box h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.lane{display:grid;grid-template-columns:86px 1fr 1fr 1.1fr;align-items:center;gap:0;margin-bottom:5px}
+.lane .who{font-family:'Playfair Display',serif;font-weight:900;font-size:17px}
+.lane.mk .who{color:var(--red)} .lane.ad .who{color:var(--ffblue)}
+.stop{font-size:11.5px;line-height:1.2;border:1.5px solid var(--rule);padding:5px 7px;background:var(--paper);position:relative;margin-right:16px}
+.stop b{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.stop::after{content:"";position:absolute;right:-16px;top:50%;width:16px;border-top:2px solid var(--rule)}
+.stop.final{background:var(--ink);color:var(--paper);margin-right:0}
+.stop.final::after{display:none}
+.road .note{font-size:11.3px;font-style:italic;margin-top:4px}
+
+.bottom{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:12px;margin-top:12px}
+.ascend{border:3px solid var(--red);padding:12px 12px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.ascend p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:25px;line-height:1.12}
+.ascend .who{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;color:var(--red)}
+.box{border:2px solid var(--rule);padding:8px 10px;background:var(--paper2)}
+.box.mk h4{color:var(--red)} .box.ad h4{color:var(--ffblue)}
+.box table{width:100%;border-collapse:collapse;font-size:12.4px}
+.box td{padding:3.2px 0;border-bottom:1px dotted rgba(29,29,29,.5)}
+.box td.p{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.box .fn{font-size:10.6px;font-style:italic;line-height:1.3;margin-top:6px}
+
+.seesaw{margin-top:12px;border:2px solid var(--rule);background:var(--paper2)}
+.seesaw h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-bottom:2px solid var(--rule)}
+.seesaw h4 span{font-weight:600;letter-spacing:.04em;text-transform:none;font-family:'Source Serif 4',serif;font-style:italic;font-size:12px;margin-left:6px}
+.seesaw table{width:100%;border-collapse:collapse;font-size:12.2px}
+.seesaw th,.seesaw td{padding:4px 8px;border-right:1px solid rgba(29,29,29,.35);text-align:center}
+.seesaw th{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10.5px;letter-spacing:.1em;background:rgba(29,29,29,.07)}
+.seesaw td.who{font-family:'Playfair Display',serif;font-weight:900;font-size:15px;text-align:left}
+.seesaw tr.mk td.who{color:var(--red)} .seesaw tr.ad td.who{color:var(--ffblue)}
+.seesaw td small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.seesaw td.ring{background:rgba(181,18,27,.10)} .seesaw td.cel{background:rgba(29,29,29,.12)}
+.seesaw tr+tr td{border-top:1px solid rgba(29,29,29,.35)}
+.seesaw .champ{font-size:11px;font-style:italic;padding:5px 10px;border-top:1px solid var(--rule)}
+.sources{margin-top:12px;font-size:9.6px;line-height:1.35;border-top:1px solid var(--rule);padding-top:6px;column-count:2;column-gap:20px}
+.sources b{font-family:'Libre Franklin',sans-serif;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:9px}
+.lineup{margin-top:7px;border:1.5px solid var(--rule);font-size:11px;background:var(--paper)}
+.lineup .lh{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:8.6px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px}
+.lineup .lr{display:flex;align-items:center;gap:6px;padding:3px 7px;border-top:1px solid rgba(29,29,29,.35)}
+.lineup .lr b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lineup .pos{display:inline-block;width:22px;text-align:center;font-family:'Libre Franklin',sans-serif;font-size:8.5px;font-weight:900;color:var(--paper);background:var(--ink);padding:1px 0}
+.lineup .bn{background:rgba(181,18,27,.10)}.lineup .bn .pos{background:#888}.lineup .bn b{color:var(--red);font-size:12.5px}
+.p3hed{font-size:58px}
+.exhibits{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:4px}
+.poster{border:1.5px solid var(--rule);padding:5px;background:var(--paper2);align-self:start}
+.poster img{display:block;width:100%;height:auto}
+.exside{display:flex;flex-direction:column;gap:12px}
+.tagx{display:inline-block;background:var(--red);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:2px 8px;margin-bottom:5px}
+.cap{font-style:italic;font-size:12px;line-height:1.3;margin-top:5px}
+.lineup.big{font-size:13px}.lineup.big .lh{font-size:9.5px;padding:5px 8px}.lineup.big .lr{padding:5px 8px}.lineup.big .bn b{font-size:17px}
+.box4{border:1.5px solid var(--rule);background:var(--paper)}
+.box4 .lh{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px}
+.sc4{display:flex;justify-content:space-between;padding:5px 8px;font-weight:700;font-size:13px;border-bottom:1px solid rgba(29,29,29,.3)}
+.sc4 b{font-family:'Playfair Display',serif;font-size:19px}
+.sc4.l{opacity:.6}
+.lr4{font-size:11.5px;font-style:italic;padding:5px 8px}
+.tweet{border:1.5px solid var(--rule);background:#fbf8ef;border-radius:10px;padding:7px 11px 8px;font-family:'Libre Franklin',sans-serif}
+.tweet .th{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tweet .av{width:28px;height:28px;border-radius:50%;background:var(--ffblue);color:#fff;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.tweet .tn{font-weight:900;font-size:12px;line-height:1.15}
+.tweet .tn small{display:block;font-weight:500;font-size:9.5px;color:#6b6355}
+.tweet .tx{font-weight:500;font-size:12px;line-height:1.24}
+.tweet .tl{column-count:2;column-gap:10px}
+.tweet .tq{margin-top:3px;font-weight:800}
+.gow{margin-top:12px;background:var(--ink);color:var(--paper);padding:10px 16px 12px}
+.gow .gk{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#ff6b6b}
+.gs{display:flex;align-items:center;justify-content:space-between;margin:6px 0 6px}
+.gt{display:flex;flex-direction:column;opacity:.55}.gt.w{opacity:1}
+.gt span{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;line-height:1}
+.gt small{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.gt b{font-family:'Playfair Display',serif;font-weight:900;font-size:38px;line-height:1}
+.gs .vs{font-style:italic;font-size:15px}
+.gow p{font-size:12px;line-height:1.36}
+.sb{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:12px}
+.sb h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:3px;margin-bottom:6px}
+.strip{border-bottom:1px solid rgba(29,29,29,.35);padding:3px 0 4px}
+.strip .sw,.strip .sl{display:flex;justify-content:space-between;font-size:12.6px;line-height:1.3}
+.strip .sw{font-weight:700}.strip .sl{color:#6b6355}
+.strip b{font-variant-numeric:tabular-nums}
+.strip p{font-size:10.6px;font-style:italic;line-height:1.25;margin-top:1px}
+.median{font-size:11px;font-style:italic;margin-top:5px}
+.standings table{width:100%;border-collapse:collapse;font-size:12px}
+.standings th{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--rule);padding:3px 4px}
+.standings td{padding:2.6px 4px;border-bottom:1px solid rgba(29,29,29,.25)}
+.standings td:nth-child(3),.standings td:nth-child(4),.standings th:nth-child(3),.standings th:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
+.standings td i{font-size:10.5px;color:#6b6355}
+.standings tr.s1 td{background:rgba(21,66,158,.13);font-weight:700}.standings tr.s2 td{background:rgba(181,18,27,.12);font-weight:700}
+.standings tr:nth-child(7) td{border-bottom:2px dashed var(--rule)}
+.standings .key{font-size:10.4px;font-style:italic;margin-top:5px;line-height:1.35}
+.standings .k1,.standings .k2{display:inline-block;width:10px;height:10px;vertical-align:-1px}
+.standings .k1{background:rgba(21,66,158,.35)}.standings .k2{background:rgba(181,18,27,.35)}
+.sups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sups div{border:1.5px solid var(--rule);background:var(--paper2);padding:6px 8px;font-size:11.4px;line-height:1.3}
+.sups b{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.trophy{margin-top:12px;border:2px solid var(--rule);background:var(--paper2);padding:8px 14px 10px}
+.trophy h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:4px;margin-bottom:6px}
+.trophy h4 span{font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;margin-left:6px}
+.trow{display:grid;grid-template-columns:80px 1fr 190px;align-items:center;padding:5px 0;border-bottom:1px dotted rgba(29,29,29,.5)}
+.trow:last-child{border-bottom:0}
+.trow .nm{font-family:'Playfair Display',serif;font-weight:900;font-size:20px}
+.trow.mk .nm{color:var(--red)}.trow.ad .nm{color:var(--ffblue)}
+.rings{display:flex;gap:9px}
+.rg{width:30px;height:30px;border-radius:50%;border:6px solid #b8902f;box-shadow:inset 0 0 0 2px #e6c766,0 1px 0 rgba(0,0,0,.3);background:transparent;display:inline-flex;align-items:center;justify-content:center}
+.rg.gh{border:3px dashed var(--red);box-shadow:none;color:var(--red);font-family:'Playfair Display',serif;font-weight:900;font-size:15px}
+.trow .ct{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;text-align:right;line-height:1}
+.trow .ct small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.stars{margin-top:12px}
+.stars h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:3px;margin-bottom:4px}
+.stars table{width:100%;border-collapse:collapse;font-size:12.4px}
+.stars td{padding:2.6px 4px;border-bottom:1px solid rgba(29,29,29,.25)}
+.stars td:first-child{font-family:'Playfair Display',serif;font-weight:900;width:24px;color:var(--red)}
+.stars td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.stars td i{color:#6b6355;font-size:11.5px}
+.stars .key{font-size:11px;font-style:italic;margin-top:5px}
+.exhibits+.seesaw{margin-top:18px}.exhibits+.seesaw td{padding:10px 8px}.exhibits+.seesaw td.who{font-size:20px}.exhibits+.seesaw .champ{font-size:12.4px;padding:9px 12px}
+.desk{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:4px}
+.timeline{border-left:3px solid var(--red);padding-left:14px;display:flex;flex-direction:column;gap:9px}
+.deal{position:relative;border:1.5px solid var(--rule);background:var(--paper2)}
+.deal::before{content:"";position:absolute;left:-22px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--paper)}
+.deal .dh{background:var(--ink);color:var(--paper);font-family:'Playfair Display',serif;font-weight:900;font-size:14px;padding:4px 8px}
+.deal .dh span{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#ff8a8a;margin-right:8px}
+.deal .dc{display:grid;grid-template-columns:1fr 1fr}
+.deal .dc>div{padding:5px 8px;font-size:11.2px;line-height:1.3}
+.deal .dc>div+div{border-left:1px solid rgba(29,29,29,.35)}
+.deal .dc b{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:8.8px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.deal ul{list-style:none}
+.deal .dn{font-size:11px;font-style:italic;padding:4px 8px 5px;border-top:1px solid rgba(29,29,29,.35)}
+.deskside{display:flex;flex-direction:column;gap:12px}
+.tally,.faab{border:2px solid var(--rule);background:var(--paper2);padding:8px 10px}
+.tally h4,.faab h4,.wire h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:3px;margin-bottom:5px}
+.tally table{width:100%;border-collapse:collapse;font-size:12px}
+.tally td{padding:3px 0;border-bottom:1px dotted rgba(29,29,29,.5)}
+.tally td:last-child{text-align:right;font-family:'Playfair Display',serif;font-weight:900;font-size:16px}
+.tally tr.ad td{color:var(--ffblue);font-weight:700}.tally tr.mk td{color:var(--red);font-weight:700}
+.fn{font-size:10.6px;font-style:italic;line-height:1.3;margin-top:6px}
+.faab .fr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dotted rgba(29,29,29,.5);padding:2px 0}
+.faab .fr span{font-family:'Playfair Display',serif;font-weight:900;font-size:17px}
+.faab .fr b{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;color:var(--red)}
+.wire{margin-top:12px}
+.wcols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wi{border:1.5px solid var(--rule);background:var(--paper2);padding:7px 9px;font-size:11.4px;line-height:1.35}
+.wi b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:17px;margin-bottom:2px}
+.wi.ad b{color:var(--ffblue)}.wi.mk b{color:var(--red)}
+.rb{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:6px}
+.rolls h4,.wheel h4,.shelf h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:3px;margin-bottom:5px}
+.rolls table{width:100%;border-collapse:collapse;font-size:12px}
+.rolls td{padding:6px 6px;border-bottom:1px solid rgba(29,29,29,.3);vertical-align:top;line-height:1.3}
+.rolls td.yr{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10px;letter-spacing:.06em;white-space:nowrap;width:86px}
+.rolls td.ch{font-family:'Playfair Display',serif;font-weight:900;font-size:16px;white-space:nowrap;width:96px}
+.rolls tr.mk td.ch{color:var(--red)}.rolls tr.ad td.ch{color:var(--ffblue)}
+.rolls tr.q td{color:#7a705f;font-style:italic}.rolls tr.q td.ch{font-style:normal}
+.rbside{display:flex;flex-direction:column;gap:14px}
+.wheel{border:2px solid var(--rule);background:var(--paper2);padding:8px 10px 10px}
+.wh{position:relative;width:250px;height:250px;margin:6px auto 0}
+.wd{position:absolute;inset:0;border-radius:50%;border:4px solid var(--ink);
+  background:conic-gradient(#cfe3f5 0 60deg,#f2e8d2 60deg 120deg,#cfe3f5 120deg 180deg,#f2e8d2 180deg 240deg,#cfe3f5 240deg 300deg,#f2e8d2 300deg 360deg)}
+.wd::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(var(--ink) 0 .6deg,transparent .6deg 60deg)}
+.wl{position:absolute;left:50%;top:50%;width:78px;margin:-14px 0 0 -39px;text-align:center;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;color:var(--ffblue)}
+.hub{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10px;letter-spacing:.1em;line-height:1.2}
+.ptr{position:absolute;left:50%;top:-14px;margin-left:-11px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid var(--red)}
+.shelf{border:2px solid var(--rule);background:var(--paper2);padding:8px 10px;font-size:12.4px;line-height:1.4}
+.hboxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.hb{border:1.5px solid var(--rule);background:var(--paper)}
+.hb .lh{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px}
+.hb .cap{padding:4px 8px 6px;margin:0;font-size:11px}
+.wh{width:236px;height:236px;margin:20px auto 4px}
+.wl{width:66px;margin:-12px 0 0 -33px;font-size:8.6px}
+/* wire kicker: small red line above each name in The Wire */
+.wi .wk{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:1px}
+/* classified: old newspaper want-ad box */
+.classified{display:flex;align-items:center;gap:14px;width:560px;margin:14px auto 0;border:3px double var(--rule);background:var(--paper);padding:10px 16px 11px}
+.classified .cw{font-family:'Playfair Display',serif;font-weight:900;font-size:32px;letter-spacing:.14em;text-transform:uppercase;line-height:1;padding-right:14px;border-right:1px solid var(--rule)}
+.classified .cx{font-size:13px;line-height:1.3}
+.classified .cx b{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+.p2hed{margin:8px 0 3px}
+/* round 2 */
+.cols{font-size:13.3px;line-height:1.45}
+.pull p{font-size:30px}
+.pull{margin:10px 0 12px;padding:10px 2px}
+.tape td{padding:4px 8px}
+.exhibits{grid-template-columns:1.3fr 1fr}
+.exhibits+.exd{margin-top:10px}
+.exd{display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
+.script{border:1.5px solid var(--rule);background:var(--paper)}
+.script .lh{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+.script p{font-size:12px;line-height:1.3;padding:3px 8px 3px 58px;text-indent:-50px;border-top:1px solid rgba(29,29,29,.25)}
+.script p b{display:inline-block;width:50px;text-indent:0;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.script p.mk b{color:var(--red)}.script p.ad b{color:var(--ffblue)}
+.shades{border:1.5px solid var(--rule);background:var(--paper);display:flex;align-items:flex-start;justify-content:center;padding:16px 0 14px}
+.shades i{display:block;width:78px;height:46px;background:var(--ink);border-radius:8px 8px 26px 26px;box-shadow:inset 10px 6px 0 -6px rgba(255,255,255,.25)}
+.shades u{display:block;width:16px;height:7px;background:var(--ink);margin-top:4px}
+.exd+.seesaw{margin-top:10px}
+.bottom{grid-template-columns:1.45fr 1fr 1fr}
+.ascend{background:var(--red);color:var(--paper)}
+.ascend p{font-size:29px}
+.trow{padding:3px 0}
+.stars td{padding:2px 4px}
+.ascend .who{color:var(--paper)}
+.trow{grid-template-columns:80px 205px 1fr}
+.trow .ct small.q{text-transform:none;font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:11.5px}
+.classified{width:660px}
+.closer{display:grid;grid-template-columns:250px 1fr;gap:22px;margin-top:12px;align-items:start}
+.rcpt{background:#fbf8ef;border:1px solid rgba(29,29,29,.45);box-shadow:2px 3px 0 rgba(0,0,0,.15);transform:rotate(-1.5deg);padding:8px 12px 7px;font-family:'Courier New',Courier,monospace;font-size:11.5px;line-height:1.3}
+.rcpt .rh{text-align:center;font-weight:700;font-size:13px;letter-spacing:.1em;border-bottom:1px dashed var(--ink);padding-bottom:4px;margin-bottom:4px}
+.rcpt .rh span{display:block;font-weight:400;font-size:10.5px;letter-spacing:0}
+.rcpt .rl{display:flex;justify-content:space-between}
+.rcpt .rt{border-top:1px dashed var(--ink);margin-top:3px;padding-top:3px;font-weight:700}
+.rcpt .rf{text-align:center;border-top:1px dashed var(--ink);margin-top:4px;padding-top:4px;font-weight:700;letter-spacing:.18em}
+.outro{border-top:3px solid var(--red);border-bottom:3px solid var(--red);padding:8px 4px;text-align:center}
+.outro p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:21px;line-height:1.15}
+.outro .who{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.closer .sources{column-count:1;margin-top:10px}
+.ntag{position:absolute;background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;padding:3px 8px;transform:rotate(-3deg);box-shadow:2px 2px 0 rgba(0,0,0,.25);z-index:3}
+.ntag.r{background:var(--red)}
+.fine{position:absolute;left:40px;right:40px;bottom:44px;font-size:7.8px;line-height:1.2;text-align:center;white-space:nowrap;color:#4a4437}
+.classified{margin-top:10px}
+.timeline{gap:7px}.timeline .deal .dc>div{padding:3px 8px}.timeline .deal .dn{padding:3px 8px 4px}
+.wire{margin-top:9px}.closer{margin-top:9px}
+.poster{position:relative}
+.quotebar .reply{margin-top:6px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:18px;color:#ff8a8a}
+.quotebar .reply span{font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#bfe8c4;margin-left:8px}
+.exhibits+.seesaw{margin-top:10px}
+
+/* round 4 */
+.cols.one{column-count:1;font-size:14.6px;text-align:left;hyphens:manual}
+.bottom{grid-template-columns:1.1fr 1.5fr}
+.v6{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center}
+.tot .t{border:2px solid var(--rule);background:var(--paper);padding:5px 8px 4px;margin-bottom:6px;text-align:center}
+.tot .t small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.tot .t b{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;line-height:1.05}
+.tot .t.ad{color:var(--ffblue);border-color:var(--ffblue)}.tot .t.mk{color:var(--red);border-color:var(--red)}
+.tot .fn{margin-top:2px;font-size:11.4px;color:var(--ink)}
+.box.vs6 h4{color:var(--ink)}
+.toprow{display:grid;grid-template-columns:1fr 236px;gap:18px;margin-top:12px;align-items:stretch}
+.toprow .gow{margin-top:0;display:flex;flex-direction:column;justify-content:center}
+.gow p.gq{margin-top:8px;border-top:1px solid rgba(242,232,210,.4);padding-top:8px;font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:17.5px;line-height:1.18}
+.gow p.gq span{display:block;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:800;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#bfe8c4;margin-top:5px}
+.wanted{position:relative;transform:rotate(1.6deg);text-align:center;padding:12px 12px 10px;color:#3a2a14;
+  background:radial-gradient(ellipse at 22% 12%,rgba(255,244,214,.55),transparent 55%),radial-gradient(ellipse at 85% 90%,rgba(110,72,24,.30),transparent 55%),repeating-linear-gradient(3deg,rgba(90,60,20,.05) 0 2px,transparent 2px 5px),#dcc08a;
+  border:1px solid #6e5226;box-shadow:inset 0 0 22px rgba(96,60,16,.55),3px 4px 0 rgba(0,0,0,.22);
+  clip-path:polygon(0 2%,4% 0,22% 1.2%,41% 0,63% 1%,82% 0,100% 1.6%,99% 24%,100% 47%,98.8% 71%,100% 98%,79% 100%,58% 98.8%,36% 100%,15% 99%,0 100%,1.2% 73%,0 49%,1% 25%)}
+.wanted .nail{position:absolute;top:7px;left:10px;width:7px;height:7px;border-radius:50%;background:#2a1c0c;box-shadow:1px 1px 0 rgba(255,255,255,.3)}
+.wanted .nail.r{left:auto;right:10px}
+.wanted .ww{font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:.95;letter-spacing:.03em;text-shadow:1px 0 0 #3a2a14,0 1px 0 rgba(58,42,20,.5)}
+.wanted .wsub{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;border-top:2px solid #3a2a14;border-bottom:2px solid #3a2a14;padding:2px 0;margin:3px 6px 6px}
+.wanted .mug{position:relative;width:96px;height:78px;margin:0 auto;border:2px solid #3a2a14;background:rgba(58,42,20,.16);overflow:hidden}
+.wanted .mug .hd{position:absolute;left:50%;top:10px;width:30px;height:34px;margin-left:-15px;border-radius:50%;background:#3a2a14}
+.wanted .mug .bd{position:absolute;left:50%;top:46px;width:72px;height:50px;margin-left:-36px;border-radius:36px 36px 0 0;background:#3a2a14}
+.wanted .wname{font-family:'Playfair Display',serif;font-weight:900;font-size:17px;letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.wanted p{font-size:11.6px;line-height:1.25;font-style:italic;margin:2px 4px 5px}
+.wanted .rew{font-family:'Playfair Display',serif;font-weight:900;font-size:17px;line-height:1.05;text-transform:uppercase;border-top:2px solid #3a2a14;padding-top:4px;margin:0 6px}
+.wanted .rew small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.3em;color:var(--red)}
+.sups .n{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:27px;line-height:1.05;margin-bottom:1px}
+.outro p.re{margin-top:8px;color:var(--red)}
+
+/* round 5: art-director spacing pass, page-scoped */
+/* p1 cover */
+.page:nth-of-type(1) .mast{padding-top:0}
+.page:nth-of-type(1) .stamp{top:22px}
+.page:nth-of-type(1) .cover-hed{font-size:75px}
+.page:nth-of-type(1) .blurb{padding-top:4px}
+.page:nth-of-type(1) .blurbs{grid-template-columns:1.25fr 1fr 1fr 1fr}
+.page:nth-of-type(1) .art img{height:476px}
+/* p2 lead */
+.page:nth-of-type(2) .cols p{margin-bottom:0}
+.page:nth-of-type(2) .pull{padding:8px 2px 12px}
+.page:nth-of-type(2) .tape td{padding:4.75px 8px}
+.page:nth-of-type(2) .tape td.lab{width:24%;white-space:nowrap;vertical-align:middle}
+.page:nth-of-type(2) .tape td.m,.page:nth-of-type(2) .tape td.a{width:38%}
+/* p3 exhibits */
+.page:nth-of-type(3) .p3hed{margin-bottom:5px}
+.page:nth-of-type(3) .tagx{display:block;width:fit-content}
+.page:nth-of-type(3) .exh .lineup{margin-top:0}
+.page:nth-of-type(3) .exside{justify-content:space-between}
+.page:nth-of-type(3) .sc4{align-items:baseline}
+.page:nth-of-type(3) .exhibits+.exd,.page:nth-of-type(3) .exd+.seesaw{margin-top:14px}
+.page:nth-of-type(3) .exd .exh{display:flex;flex-direction:column}
+.page:nth-of-type(3) .exd .shades{flex:1;align-items:center;padding:0}
+/* p4 stakes */
+.page:nth-of-type(4) .sc .score{margin:-4px 0 10px}
+.page:nth-of-type(4) .lane{margin-bottom:8px;align-items:stretch}
+.page:nth-of-type(4) .lane .who{align-self:center}
+.page:nth-of-type(4) .stop{display:flex;flex-direction:column;justify-content:center}
+.page:nth-of-type(4) .ascend p{text-wrap:balance}
+.page:nth-of-type(4) .trow{padding:4px 0 7px}
+.page:nth-of-type(4) .trow .ct small{margin-top:4px}
+/* p5 scoreboard */
+.page:nth-of-type(5) .toprow,.page:nth-of-type(5) .sb,.page:nth-of-type(5) .sups,.page:nth-of-type(5) .stars{margin-top:16px}
+.page:nth-of-type(5) .standings td{padding:3.7px 4px}
+.page:nth-of-type(5) .sups div{padding:8px}
+.page:nth-of-type(5) .sups .n{line-height:.9;margin-bottom:6px}
+.page:nth-of-type(5) .stars td{padding:3px 4px}
+/* p6 desk */
+.page:nth-of-type(6) .p3hed{margin-bottom:6px}
+.page:nth-of-type(6) .p3dek{margin-bottom:8px}
+.page:nth-of-type(6) .tally td{padding:6px 0}
+.page:nth-of-type(6) .faab .fr{padding:5px 0}
+.page:nth-of-type(6) .closer{align-items:stretch}
+.page:nth-of-type(6) .closer .cside{display:flex}
+.page:nth-of-type(6) .closer .outro{flex:1;display:flex;flex-direction:column;justify-content:center}
+.page:nth-of-type(6) .closer .outro p{font-size:24px}
+.page:nth-of-type(6) .closer .rcpt{line-height:1.2;transform-origin:top center;margin-left:3px;padding:8px 12px 5px}
+.page:nth-of-type(6) .fine{bottom:47px}
+/* round 5 comedy pass */
+.page:nth-of-type(1) .stamp small.pre{margin:0 0 5px;font-size:12px}
+.page:nth-of-type(2) .tape table{font-size:13.6px}
+.page:nth-of-type(2) .tape th{white-space:nowrap}
+.page:nth-of-type(2) .tape td{padding:11.8px 10px}
+.page:nth-of-type(2) .tape td.lab{width:20%}
+.page:nth-of-type(2) .tape td.m,.page:nth-of-type(2) .tape td.a{width:40%}
+.page:nth-of-type(2) .tape td.lab{font-size:10.5px}
+.page:nth-of-type(3) .shades{position:relative}
+.page:nth-of-type(3) .shades .ntag{right:10px;bottom:9px;font-size:9px}
+.page:nth-of-type(4) .bottom{grid-template-columns:1fr 1.9fr}
+.page:nth-of-type(4) .ascend p{font-size:23px}
+.page:nth-of-type(4) .ascend .who.pre{margin:0 0 8px}
+.page:nth-of-type(4) .trow{grid-template-columns:80px 196px 1fr}
+.page:nth-of-type(4) .trow .ct small.q{font-size:11.2px;white-space:nowrap}
+.page:nth-of-type(5) .wanted .mug.sk{width:150px;height:auto;background:rgba(255,248,226,.55);border-style:dashed;padding:3px 4px 4px;display:flex;flex-direction:column;align-items:center}
+.page:nth-of-type(5) .wanted .mug.sk .skl{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase}
+.page:nth-of-type(5) .wanted .mug.sk .hd{position:static;margin:2px 0;width:34px;height:38px;background:none;border:2px dashed #3a2a14;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:20px}
+.page:nth-of-type(5) .wanted .mug.sk .skn{font-style:italic;font-size:9.6px;line-height:1.1}
+.page:nth-of-type(5) .stars td:first-child{width:30px}
+.page:nth-of-type(5) .toprow,.page:nth-of-type(5) .sb,.page:nth-of-type(5) .sups,.page:nth-of-type(5) .stars{margin-top:12px}
+.page:nth-of-type(5) .stars tr.gap td{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:8.6px;letter-spacing:.14em;text-transform:uppercase;color:#6b6355;text-align:center;width:auto;border-bottom:2px dashed var(--rule);padding:3px 4px 2px}
+.page:nth-of-type(5) .stars tr.mk td{background:rgba(181,18,27,.12)}
+.page:nth-of-type(5) .stars tr.mk td i{color:var(--ink)}
+.page:nth-of-type(6) .closer .outro .who.pre{margin:0 0 8px;color:var(--red)}
+
+/* round 6: repetition pass + weekly framing, page-scoped */
+.page:nth-of-type(2) .p2hed{font-size:50px}
+.page:nth-of-type(2) .tape td{padding:11.5px 10px}
+/* p3 seesaw visual */
+.page:nth-of-type(3) .exd1{margin-top:10px}
+.page:nth-of-type(3) .exhibits{grid-template-columns:1.12fr 1fr}
+.page:nth-of-type(3) .exside{gap:6px}
+.page:nth-of-type(3) .exd1 .script p{font-size:12.6px}
+.saw{margin-top:12px;border:2px solid var(--rule);background:var(--paper2)}
+.saw h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-bottom:2px solid var(--rule)}
+.saw h4 span{font-weight:600;letter-spacing:0;text-transform:none;font-family:'Source Serif 4',serif;font-style:italic;font-size:12.4px;margin-left:6px}
+.sawkey{display:flex;justify-content:space-between;padding:4px 12px 0;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.sawkey .km{color:var(--red)}.sawkey .ka{color:var(--ffblue)}
+.sawrow{display:grid;grid-template-columns:repeat(5,1fr);padding:0 6px}
+.yr{position:relative;height:146px;border-right:1px dotted rgba(29,29,29,.4)}
+.yr:last-child{border-right:0}
+.yr .plank{position:absolute;left:50%;bottom:44px;width:84px;margin-left:-42px;height:5px;background:var(--ink);border-radius:2px;transform:rotate(var(--r))}
+.yr .ful{position:absolute;left:50%;bottom:19px;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:26px solid #7a705f}
+.yr .y{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.1em}
+.yr .st{position:absolute;width:54px;display:flex;flex-direction:column;align-items:center;line-height:1}
+.yr .st b{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:21px;white-space:nowrap;padding:1px 3px 2px}
+.yr .st small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:7.8px;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;white-space:nowrap}
+.yr .st em{font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:900;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.yr .st.m{left:50%;margin-left:-63px;bottom:var(--m);color:var(--red)}
+.yr .st.a{left:50%;margin-left:9px;bottom:var(--a);color:var(--ffblue)}
+.yr .st.last b{background:var(--ink);color:var(--paper)}
+.yr .st.ring b{box-shadow:0 0 0 2px #b8902f;background:#f3e2a8}
+.yr.d1{--r:6deg;--m:55px;--a:48px}.yr.d2{--r:-20deg;--m:46px;--a:65px}.yr.d3{--r:-36deg;--m:43px;--a:78px}.yr.d4{--r:36deg;--m:78px;--a:43px}.yr.d5{--r:-6deg;--m:48px;--a:55px}
+.sawcap{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.sawcap p{font-size:12px;font-style:italic;line-height:1.3;padding:5px 10px 6px}
+.sawcap p+p{border-left:1px solid rgba(29,29,29,.4)}
+.sawcap b{display:block;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:900;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+/* p4 */
+.page:nth-of-type(4) .sc p{font-size:12px;line-height:1.3}
+.road.r6{margin-top:10px;padding:6px 0 7px}
+.rline{display:grid;grid-template-columns:1.25fr 1fr 1.2fr 1fr 1.25fr;align-items:stretch}
+.page:nth-of-type(4) .rline .stop{font-size:11.2px}
+.rline .stop.ad b{color:var(--ffblue)}.rline .stop.mk b{color:var(--red)}
+.rline .stop.final{margin-right:16px;text-align:center}
+.rline .stop.final span{display:block}
+.rline .stop.final::after{display:block;border-color:var(--rule)}
+.rline .stop.rv{text-align:right}
+.rline .stop.mk.rv{margin-right:0}.rline .stop.mk.rv::after{display:none}
+.six{margin-top:10px;border:3px solid var(--rule);background:var(--paper2);padding:8px 12px 9px}
+.six h4{font-family:'Playfair Display',serif;font-weight:900;font-size:25px;line-height:1;margin-bottom:8px}
+.six h4 span{font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;font-size:12px;margin-left:6px}
+.srow{display:grid;grid-template-columns:128px 1fr;gap:10px;align-items:start;margin-bottom:8px}
+.srow .sl0 small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.srow .sl0 b{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;line-height:1}
+.srow.ad .sl0{color:var(--ffblue)}.srow.mk .sl0{color:var(--red)}
+.srow .bar{display:flex;height:49px;gap:2px}
+.srow .bar i{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;overflow:hidden;font-style:normal;color:#fff;font-family:'Libre Franklin',sans-serif;font-weight:700;font-size:10px;line-height:1.15;white-space:nowrap}
+.srow .bar i b{font-weight:900;font-size:10.5px;letter-spacing:.02em;text-transform:uppercase}
+.srow.ad .bar i{background:var(--ffblue)}.srow.mk .bar i{background:var(--red)}
+.srow.mk .bar{gap:1px}
+.srow.mk .bar i b{font-size:9px}
+.page:nth-of-type(4) .scen{margin-bottom:2px}
+.page:nth-of-type(4) .trophy.t6 .trow{padding:4px 0 6px}
+.srow.mk .bar i.sl{background:#d0575d;min-width:1px}
+.srow .brk{display:flex;gap:1px;margin-top:2px}
+.srow .brk .bk{border:1.5px solid var(--red);border-top:0;height:auto;padding:3px 0 2px;text-align:center;font-size:10.8px;font-style:italic;line-height:1.1}
+.six .sfn{font-size:14px;line-height:1.3;margin-top:2px}
+.six .sfn b{font-family:'Playfair Display',serif;font-weight:900;font-size:17px;color:var(--red);margin-right:4px}
+.trophy.t6{margin-top:10px;padding:6px 14px 8px}
+.page:nth-of-type(4) .trophy.t6 .trow{grid-template-columns:80px 205px 1fr}
+.page:nth-of-type(4) .trophy.t6 .rg{width:24px;height:24px;border-width:5px}
+.page:nth-of-type(4) .trophy.t6 .trow .ct{font-size:22px}
+.page:nth-of-type(4) .trophy.t6 .trow .ct small{display:inline-block;margin:0 0 0 8px;vertical-align:middle}
+.pl6{margin-top:6px;border-top:3px solid var(--red);padding-top:5px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0 12px}
+.pl6 .pk{grid-column:1/-1;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.pl6 p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:14px;line-height:1.15}
+.pl6 p b{display:block;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:800;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+/* p5 */
+.page:nth-of-type(5) .gow .gk{font-size:13px}
+.page:nth-of-type(5) .gt span{font-size:19px;white-space:nowrap}
+.page:nth-of-type(5) .gt b{font-size:34px}
+.page:nth-of-type(5) .gs .vs.mg{font-style:normal;text-align:center;border:2px solid #ff6b6b;padding:4px 10px 3px;transform:rotate(-4deg)}
+.page:nth-of-type(5) .gs .vs.mg small{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#ff6b6b}
+.page:nth-of-type(5) .gs .vs.mg b{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;line-height:1;color:#ff6b6b}
+.page:nth-of-type(5) .wanted .mug.sk{width:132px;border-style:solid;background:rgba(255,248,226,.7)}
+.page:nth-of-type(5) .wanted .face{position:relative;width:64px;height:58px;margin:3px 0 2px;border:2.5px solid #3a2a14;border-radius:46% 54% 50% 50%/58% 56% 44% 42%;transform:rotate(-3deg);display:flex;justify-content:center;gap:3px;padding-top:12px;font-family:'Playfair Display',serif;font-weight:900;font-size:17px;line-height:1}
+.page:nth-of-type(5) .wanted .face::before{content:"";position:absolute;left:8px;right:10px;top:-7px;height:12px;border-top:2.5px solid #3a2a14;border-radius:50%;transform:rotate(4deg)}
+.page:nth-of-type(5) .wanted .face .ns{font-size:15px;padding-top:3px}
+.page:nth-of-type(5) .wanted .face .mo{position:absolute;left:50%;bottom:5px;width:24px;height:11px;margin-left:-12px;border-top:2.5px solid #3a2a14;border-radius:50%}
+/* p6 */
+.page:nth-of-type(5) .standings td{padding:3.2px 4px}
+.page:nth-of-type(5) .sups div{padding:6px 8px}
+.page:nth-of-type(5) .toprow,.page:nth-of-type(5) .sb,.page:nth-of-type(5) .sups,.page:nth-of-type(5) .stars{margin-top:10px}
+.page:nth-of-type(4) .six{padding-bottom:8px}
+.page:nth-of-type(6) .deskside .rcpt{transform:rotate(1.6deg);margin:2px 4px 6px;padding:11px 15px 9px;font-size:14px;line-height:1.38}
+.page:nth-of-type(6) .deskside .rcpt .rh{font-size:17px}
+.page:nth-of-type(6) .deskside .rcpt .rh span{font-size:12px}
+.page:nth-of-type(6) .tally td{padding:3.5px 0}
+.page:nth-of-type(6) .closer.c6{grid-template-columns:250px 1fr;align-items:stretch}
+.page:nth-of-type(6) .closer.c6 .faab .fr{padding:4px 0}
+.page:nth-of-type(6) .closer.c6 .faab .fr b{font-size:22px}
+.page:nth-of-type(6) .closer.c6 .faab .fr span{font-size:15px}
+.page:nth-of-type(6) .closer.c6 .faab{padding:6px 10px 4px}
+.page:nth-of-type(6) .closer.c6 .faab h4:after{content:" (of $120)"}
+
+/* round 7: fresh-material pass (Dec. 1 to 9 quotes), page-scoped */
+/* p1 */
+.page:nth-of-type(1) .blurbs{grid-template-columns:1.22fr 1fr 1fr 1fr}
+/* p2 week log */
+.wk7{border:2px solid var(--rule);background:var(--paper2);margin-top:10px}
+.wk7 h4{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px}
+.wk7 h4 span{font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;margin-left:6px;color:#e7dcc3}
+.wk7 .wr{display:grid;grid-template-columns:96px 1fr;border-top:1px solid rgba(29,29,29,.35)}
+.wk7 .wr>b{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;background:rgba(29,29,29,.06);color:var(--red)}
+.wk7 .wr>div{padding:5px 10px 7px;font-size:12.8px;line-height:1.3}
+.wk7 .wr i{display:block;font-size:12px;color:#4a4437}
+.wk7 .wr p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:15.5px;line-height:1.18;margin-top:4px;padding-left:54px;text-indent:-54px}
+.wk7 .wr p em{display:inline-block;width:54px;text-indent:0;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:900;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.wk7 p.ad em{color:var(--ffblue)}.wk7 p.mk em{color:var(--red)}
+.wk7 .wr.win>div{font-weight:700;padding-top:7px}
+.page:nth-of-type(2) .pull{margin:0 0 0;border-top:0;padding:10px 2px 10px}
+.page:nth-of-type(2) .wk7{border-bottom:0}
+.page:nth-of-type(2) .pull{border-left:2px solid var(--rule);border-right:2px solid var(--rule);background:var(--paper2)}
+.page:nth-of-type(2) .tape td{padding:7px 10px}
+/* p3 correction, evidence tag, drawer */
+.corr{margin-top:6px;border:1.5px solid var(--rule);background:var(--paper);padding:5px 9px 6px;font-size:11.8px;line-height:1.3}
+.corr b{display:block;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--rule);margin-bottom:4px;padding-bottom:2px}
+.corr p+p{margin-top:4px;font-style:italic}
+.evid{position:relative;border:1.5px solid var(--rule);background:#ead9a6;padding:6px 10px 8px 28px;font-size:11.8px;line-height:1.3;box-shadow:2px 3px 0 rgba(0,0,0,.15);transform:rotate(-.8deg)}
+.evid::before{content:"";position:absolute;left:8px;top:50%;margin-top:-6px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule)}
+.evid .eh{display:flex;justify-content:space-between;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:2px;margin-bottom:2px}
+.evid .eh span:first-child{color:var(--red)}
+.evid .er{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted rgba(29,29,29,.55);padding:2.5px 0}
+.evid .er b{text-align:right}
+.evid .er.no{color:var(--red)}
+.evid .eq{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:15.5px;line-height:1.15;margin-top:6px}
+.evid .eq span{display:block;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:800;font-size:8.8px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.exc7{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:10px;align-items:stretch}
+.exc7 .script p{font-size:12.6px}
+.exc7 .exh{display:flex;flex-direction:column}.exc7 .script{flex:1}
+.drawer{border:1.5px solid var(--rule);background:var(--paper);display:flex;flex-direction:column}
+.drawer .lh{background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+.drawer .dw{position:relative;flex:1;margin:8px 12px 9px;border:4px solid #5d4120;background:#c9a56a;display:flex;gap:3px;padding:3px;min-height:60px}
+.drawer .dw::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-16px;width:32px;height:6px;border-radius:0 0 6px 6px;background:#5d4120}
+.drawer .ti{flex:1;background:repeating-linear-gradient(135deg,#a3a9b0 0 7px,#c3c8cd 7px 14px);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:13px;line-height:1.15;letter-spacing:.14em;text-transform:uppercase}
+.drawer .sh{width:24px;background:var(--paper);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.drawer .dk{font-size:10.6px;font-style:italic;text-align:center;padding:0 8px 5px}
+/* p4 trophy case + toilet bowl */
+.b7{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:10px;align-items:stretch}
+.b7 .trophy.t6{margin-top:0;padding:6px 10px 4px}
+.page:nth-of-type(4) .b7 .trophy.t6 .trow{grid-template-columns:58px 1fr auto;padding:6px 0 7px}
+.page:nth-of-type(4) .b7 .trophy.t6 .rings{gap:5px}
+.page:nth-of-type(4) .b7 .trophy.t6 .rg{width:22px;height:22px}
+.page:nth-of-type(4) .b7 .trophy.t6 .trow .ct small{display:block;margin:2px 0 0;font-size:8px}
+.tb7{border:2px solid var(--rule);background:var(--paper2);padding:6px 10px 7px}
+.tb7 h4{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:4px;margin-bottom:5px}
+.tb7 h4 span{font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;margin-left:6px}
+.tb7 .tq{font-size:11.6px;line-height:1.28;font-style:italic}
+.tb7 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.tb7 td{padding:3px 3px;border-top:1px dotted rgba(29,29,29,.5);white-space:nowrap}
+.tb7 td:first-child{font-family:'Playfair Display',serif;font-weight:900;color:var(--red);width:22px}
+.tb7 td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.tb7 td:nth-child(4){font-style:italic;font-size:11px;padding-left:10px;color:#4a4437}
+.tb7 td i{font-size:10.5px;color:#6b6355}
+.tb7 tr.jz td{background:rgba(181,18,27,.12);font-weight:700}
+.tb7 .tk{font-family:'Playfair Display',serif;font-weight:900;font-size:14.5px;line-height:1.16;margin-top:6px;border-top:2px solid var(--rule);padding-top:5px}
+.rules7{margin-top:8px;border-top:3px solid var(--red);padding-top:5px;font-size:12px;line-height:1.32}
+.rules7 b{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-right:8px}
+.rules7 em{font-family:'Playfair Display',serif;font-weight:900;font-size:14.5px}
+/* p5 tank report */
+.tank{margin-top:10px;border:2px solid var(--rule);background:var(--paper2);display:grid;grid-template-columns:1.2fr 1fr 142px}
+.tank .tl{grid-column:1/-1;background:var(--ink);color:var(--paper);font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px}
+.tank .tl span{font-family:'Source Serif 4',serif;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;margin-left:6px;color:#e7dcc3}
+.tank .tq{padding:6px 10px 6px;border-right:1px solid rgba(29,29,29,.35)}
+.tank .tq p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:14.5px;line-height:1.15}
+.tank .tq small{display:block;font-size:11px;font-style:italic;margin:3px 0}
+.tank .tq .who{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:8.8px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;color:var(--red)}
+.tank .tm{padding:7px 12px;font-family:'Courier New',Courier,monospace;font-size:11.8px;line-height:1.36;background:#fbf8ef}
+.tank .tm div{display:flex;justify-content:space-between}
+.tank .tm .tt{border-top:1px dashed var(--ink);margin-top:3px;padding-top:3px}
+.tank .tm .tt2{font-weight:700;color:var(--red)}
+.tank .tv{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;border-left:1px solid rgba(29,29,29,.35)}
+.tank .tv b{border:3px solid var(--red);color:var(--red);font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05;text-align:center;padding:5px 8px 4px;transform:rotate(-7deg)}
+.tank .tv i{font-size:10.4px;line-height:1.2;text-align:center;margin-top:9px}
+/* p6 complaint + review */
+.page:nth-of-type(6) .closer.c7{grid-template-columns:170px 1fr 1.12fr;gap:12px}
+.cmp7{border:1.5px solid var(--rule);background:var(--paper2);padding:6px 9px 7px;font-size:11.2px;line-height:1.32}
+.cmp7 .k7{display:block;font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:8.8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.cmp7 p.q{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:13.5px;line-height:1.16;margin-bottom:4px}
+.rev7{border:1.5px solid var(--rule);background:#fbf8ef;border-radius:9px;padding:6px 10px 7px;font-family:'Libre Franklin',sans-serif;font-weight:500;font-size:10.2px;line-height:1.3;box-shadow:2px 3px 0 rgba(0,0,0,.15);transform:rotate(.7deg)}
+.rev7 .rh{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:12.5px}
+.rev7 .st{color:#c98a00;font-size:16px;letter-spacing:1px;line-height:1}.rev7 .st i{font-style:normal;color:#cfc7b4}
+.rev7 .rq{font-family:'Source Serif 4',serif;font-weight:600;font-size:13px;line-height:1.24;margin:3px 0 3px}
+.rev7 .vb{font-weight:800;font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;color:#2f7a38}
+.rev7 ul{list-style:none;border-top:1px solid rgba(29,29,29,.3);margin-top:4px;padding-top:3px}
+.rev7 li b{font-weight:900;font-size:8.6px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+
+/* round 7b: fit + drawer art */
+.page:nth-of-type(2) .pull p{font-size:24.5px}
+.page:nth-of-type(2) .pull{padding:6px 2px 9px}
+.page:nth-of-type(2) .tape td{padding:6.5px 10px}
+.page:nth-of-type(3) .exhibits{grid-template-columns:.98fr 1fr}
+.page:nth-of-type(3) .exc7{grid-template-columns:1fr 300px;gap:16px}
+.exc7 .script p{font-size:13.2px;line-height:1.34;padding-top:5px;padding-bottom:6px}
+.drw7{border:1.5px solid var(--rule);background:var(--paper2);padding:5px 5px 6px}
+.drw7 img{display:block;width:100%;height:auto}
+.drw7 p{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:12.6px;line-height:1.16;padding:5px 4px 0;text-align:center}
+.drw7 p span{display:block;font-family:'Libre Franklin',sans-serif;font-style:normal;font-weight:800;font-size:8.6px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px;color:var(--red)}
+.page:nth-of-type(3) .yr{height:138px}
+.page:nth-of-type(4) .srow .bar{height:43px}
+.page:nth-of-type(4) .rules7{margin-top:7px}
+.page:nth-of-type(5) .tank{grid-template-columns:1.7fr 1fr 128px}
+.page:nth-of-type(5) .tank .tq p{font-size:13.8px}
+.page:nth-of-type(5) .tank .tm{padding:6px 10px;font-size:11.4px;line-height:1.3}
+.page:nth-of-type(5) .strip{padding:2px 0 3px}
+.page:nth-of-type(5) .stars td{padding:2.4px 4px}
+.page:nth-of-type(6) .wcols{grid-template-columns:1.3fr .88fr 1.05fr}
+.page:nth-of-type(6) .closer.c7 .faab h4{letter-spacing:.08em}
+
+/* round 7c */
+.page:nth-of-type(3) .exhibits{grid-template-columns:.93fr 1fr}
+.page:nth-of-type(3) .exc7{grid-template-columns:1fr 290px}
+.page:nth-of-type(3) .yr{height:126px}
+.drw7 p{font-size:13.5px}
+.page:nth-of-type(5) .tank .tv b{font-size:13px}
+.page:nth-of-type(6) .wire{margin-top:7px}.page:nth-of-type(6) .closer{margin-top:7px}
+/* round 7d */
+.page:nth-of-type(5) .tank,.page:nth-of-type(5) .stars{margin-top:8px}
+.page:nth-of-type(5) .tank .tq small{margin:2px 0}
+.page:nth-of-type(2) .tape td{padding:8px 10px}
+.page:nth-of-type(2) .tape td{padding-top:12px !important;padding-bottom:12px !important}
+</style>
+<meta property="og:title" content="The Ledger: The Year of Mike">
+<meta property="og:description" content="League of Record, Week 13 recap and Week 14 preview. Andy is 22-4. Mike has magic shoes.">
+<meta property="og:image" content="https://j-r-j.github.io/lor-ledger-week13-2026/assets/share.jpg">
+<meta property="og:url" content="https://j-r-j.github.io/lor-ledger-week13-2026/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="band"><img src="assets/ffb_logo.png" alt="The Fantasy Footballers"><span>League of Record <span class="gr">&#183;</span> Week 13 Recap</span></div>
+  <div class="mast">
+    <h1>THE <span>LEDGER</span></h1>
+    <div class="dateline"><span>Wednesday, December 9, 2026</span><span>Week 13 Recap &#183; Week 14 Preview</span><span>Price: Andy&#8217;s Peace of Mind</span></div>
+  </div>
+  <h2 class="hed cover-hed">THE YEAR OF <span style="color:var(--red)">MIKE.</span></h2>
+  <p class="cover-dek">Andy is 22-4. Mike has magic shoes. Mike&#8217;s bye may ride on Jason, who has lost on purpose.</p>
+  <div class="art">
+    <img src="assets/cover_engraving.jpg" alt="Engraving: Mike holds a championship ring out of reach while a sweating Andy clutches a pile of gold helmets and player cards">
+    <div class="ntag" style="left:12%;top:70%">MIKE</div><div class="ntag r" style="left:76%;top:84%">ANDY</div><div class="stamp"><small class="pre">If Mike wins it all</small>MIKE 5<br>ANDY 3<small>Andy&#8217;s worst nightmare</small></div>
+  </div>
+  <div class="blurbs">
+    <div class="blurb"><span class="n">151.38</span><b>Andy wins by 61.72</b>Red Rage beat the 1-25 team. Then Andy went on the air and called their tight end useless. He used to own him. Page 6.</div>
+    <div class="blurb"><span class="n">3-0</span><b>The magic shoes</b>Mike says he has never lost in them. They share a drawer with his titanium underpants. Page 3.</div>
+    <div class="blurb"><span class="n">98%</span><b>Sure about Dak</b>That was Mike on Dec. 4. Then Dak scored 13.82. His backup scored 34.6. Page 3.</div>
+    <div class="blurb"><span class="n">16.5</span><b>Jason&#8217;s tank</b>Jason sat a running back to lose a game. He would have lost anyway. Page 5.</div>
+  </div>
+  <div class="quotebar">
+    <div class="qm">&#8220;</div>
+    <div class="q">If Mike goes back to back in League of Record, Mike and I have always been fighting for the most titles situation. If Mike goes two titles above me, the show gets worse.<div class="who">Andy Holloway, Nov. 4, 2026, in first place</div><div class="reply">&#8220;I will ascend.&#8221; <span>Mike Wright, seconds later</span></div></div>
+  </div>
+</section>
+
+<!-- PAGE 2: LEAD STORY -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="runhead"><span class="l">The Lead</span><span>The Ledger &#183; League of Record &#183; Week 13 Recap</span></div>
+  <h2 class="hed p2hed">Andy Asked for Counseling, Then Won by 61.72</h2>
+  <p class="dek">Red Rage is 22-4 and the top seed. Its owner spent the week mad at a waiver clock and at Mike.</p>
+  <div class="byline">By the League of Record Desk &#183; Reporting From Andy&#8217;s Driveway</div>
+  <div class="cols" style="column-count:1">
+    <p class="first">Red Rage scored 151.38 on RAGIN CaJuN, who are 1-25. Mike Wright beat Jason, 97.62 to 75.62, with one starter over 14. Andy has outscored Mike six weeks in a row. So Andy spent the week on the air talking about Mike. Here is the log.</p>
+  </div>
+  <div class="wk7"><h4>Andy&#8217;s Week in First Place <span>Dec. 1 to Dec. 8, on the air.</span></h4>
+    <div class="wr"><b>Tue, Dec. 1</b><div><i>Topic: Mike winning a fifth title.</i><p class="ad"><em>Andy</em>&#8220;No matter how much professional counseling I attempt to receive on this topic I don&#8217;t think I&#8217;ll be able to handle it.&#8221;</p></div></div>
+    <div class="wr"><b>Thu, Dec. 3</b><div><i>His tight end got hurt right after waivers ran. Andy wanted the news held until he could bid.</i><p class="ad"><em>Andy</em>&#8220;Can the news that I just got wait for tomorrow morning so I can do something about this?&#8221;</p><p class="mk"><em>Mike</em>&#8220;I&#8217;m, in fact, not talking this whole show.&#8221;</p><p class="jn"><em>Jason</em>&#8220;Dude, that Mike guy sucks.&#8221;</p></div></div>
+    <div class="wr win"><b>Week 13</b><div>Won 151.38 to 89.66. Now 22-4. Top seed.</div></div>
+    <div class="wr"><b>Tue, Dec. 8</b><div><i>Topic: Mike winning a fifth title, again.</i></div></div>
+  </div>
+  <div class="pull"><p>&#8220;No, I will expire if Mike wins another championship.&#8221;</p><div class="who">Andy Holloway, Dec. 8, 2026, in first place</div></div>
+  <div class="tape">
+    <h3>TALE OF THE <span>TAPE</span></h3>
+    <table>
+      <tr><th class="mike" style="text-align:right">Mike Wright &#183; Barro&#8217;s McLemonade</th><th></th><th class="andy" style="text-align:left">Andy Holloway &#183; Red Rage</th></tr>
+      <tr><td class="m">97.62. Beat Jason by 22.</td><td class="lab">Week 13</td><td class="a edge">151.38. Beat the 1-25 team by 61.72.</td></tr>
+      <tr><td class="m">19-7, 1,599.2 points (6th)</td><td class="lab">Record</td><td class="a edge">22-4, 2,040.8 points (1st)</td></tr>
+      <tr><td class="m">AZL Urban Legends (10-16)</td><td class="lab">Week 14 Opponent</td><td class="a">Pass The Sticks (20-6)</td></tr>
+      <tr><td class="m edge">No. Beat him twice.</td><td class="lab">Lost to Jason in 2026</td><td class="a">Yes. Week 6, 96.98 to 93.20.</td></tr>
+      <tr><td class="m edge">Yes. Undefeated in them, he says.</td><td class="lab">Magic Shoes</td><td class="a">No. Has 2,040.8 points instead.</td></tr>
+      <tr><td class="m edge">In the drawer</td><td class="lab">Titanium Underpants</td><td class="a">Brought them up on the air</td></tr><tr><td class="m edge">Never</td><td class="lab">Lost a Final to Al</td><td class="a">2024, 165.08 to 132.02</td></tr>
+    </table>
+  </div>
+  <div class="folio"><span>The Ledger</span><span>Page 2</span></div>
+</section>
+
+<!-- PAGE 3: EXHIBITS -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="runhead"><span class="l">Now Showing</span><span>The Ledger &#183; League of Record &#183; Week 13 Recap</span></div>
+  <h2 class="hed p3hed" style="font-size:50px">Andy Keeps a File on Mike</h2>
+  <p class="p3dek">Four new exhibits this week. One is a pair of shoes. One is a drawer that will not shut.</p>
+  <div class="exhibits">
+    <div class="poster"><img src="assets/horror_poster.jpg" alt="Engraving: Andy hides under a bed while Mike walks in slowly holding a glowing ring box"><div class="ntag" style="left:7%;top:46%">MIKE</div><div class="ntag r" style="left:60%;top:86%">ANDY</div></div>
+    <div class="exside">
+      <div class="exh"><div class="tagx">Exhibit A</div><div class="lineup big"><div class="lh">Barro&#8217;s McLemonade &#183; Week 13 lineup</div><div class="lr"><span class="pos">QB</span>Dak Prescott<b>13.82</b></div><div class="lr bn"><span class="pos">BN</span>Cam Ward<b>34.6</b></div></div>
+        <div class="corr"><b>Correction</b><p>In Week 10 Mike benched Dak, who scored 47.8. On Dec. 4 Mike said of Dak: &#8220;I&#8217;m 98% certain of, like, this is who I&#8217;m riding with through the playoffs.&#8221; Dak then scored 13.82. Cam Ward scored 34.6 on the bench. The correct percent is not known.</p><p>Andy to Mike, Dec. 8: &#8220;You will still be a terrified man.&#8221;</p></div></div>
+      <div class="exh"><div class="tagx">Exhibit B</div><div class="evid"><div class="eh"><span>Evidence &#183; Item 1</span><span>Magic shoes, 1 pair</span></div>
+        <div class="er"><span>2025 title game</span><b>Won 181.90 to 100.06</b></div>
+        <div class="er"><span>Week 1, 2026</span><b>Won 147.20 to 116.02</b></div>
+        <div class="er"><span>&#8220;One other week&#8221;</span><b>Won. Week not given.</b></div>
+        <div class="er no"><span>Week 4 vs. Andy</span><b>Lost by 37.98. Not the shoes.</b></div>
+        <p class="eq">&#8220;I am undefeated when I wear these shoes.&#8221;<span>Mike Wright, Dec. 2, 2026</span></p></div></div>
+    </div>
+  </div>
+  <div class="exc7">
+    <div class="exh"><div class="tagx">Exhibit C</div><div class="script"><div class="lh">The Fantasy Footballers &#183; Dec. 2, 2026 &#183; On the air</div>
+      <p class="mk"><b>Mike</b>&#8220;The first time I ever wore them was championship week of the Super Duper Champ. Then I wore them week one because this year that was really important. And then one other week where I was like, I got to get a win. So I pulled out my magic shoes.&#8221;</p>
+      <p class="ad"><b>Andy</b>&#8220;Do you keep them in the same drawer as the titanium underpants?&#8221;</p>
+      <p class="mk"><b>Mike</b>&#8220;You&#8217;d be surprised how little space a drawer has left when you put titanium underpants in there.&#8221;</p>
+    </div></div>
+    <div class="exh"><div class="tagx">Exhibit D</div><div class="drw7"><img src="assets/titanium_drawer.jpg" alt="Engraving: a dresser drawer overflowing with metal underpants, a worn pair of shoes glowing on top"><p>Not pictured: socks.</p></div></div>
+  </div>
+  <div class="saw"><h4>The Seesaw <span>Each man has gone 5-23 and finished last while the other one played in the final.</span></h4>
+    <div class="sawrow"><div class="yr d1"><div class="st m "><em>Mike</em><b>7-7</b><small>6th</small></div><div class="st a "><em>Andy</em><b>6-8</b><small>8th</small></div><i class="plank"></i><i class="ful"></i><div class="y">2022</div></div><div class="yr d2"><div class="st m "><b>5-9</b><small>10th</small></div><div class="st a ring"><b>8-6</b><small>Champion</small></div><i class="plank"></i><i class="ful"></i><div class="y">2023</div></div><div class="yr d3"><div class="st m last"><b>5-23</b><small>Last</small></div><div class="st a "><b>20-8</b><small>2nd</small></div><i class="plank"></i><i class="ful"></i><div class="y">2024</div></div><div class="yr d4"><div class="st m ring"><b>22-6</b><small>Champion</small></div><div class="st a last"><b>5-23</b><small>Last</small></div><i class="plank"></i><i class="ful"></i><div class="y">2025</div></div><div class="yr d5"><div class="st m "><b>19-7</b><small>3rd</small></div><div class="st a "><b>22-4</b><small>1st</small></div><i class="plank"></i><i class="ful"></i><div class="y">2026 so far</div></div></div>
+    </div>
+  <div class="folio"><span>The Ledger</span><span>Page 3</span></div>
+</section>
+
+<!-- PAGE 4: WHAT'S AT STAKE -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="runhead"><span class="l">What&#8217;s at Stake</span><span>The Ledger &#183; League of Record &#183; Week 13 Recap</span></div>
+  <h2 class="hed p3hed">Andy&#8217;s Best Case Is a Tie</h2>
+  <p class="p3dek">Mike wins, Andy wins, or somebody else wins. Andy ends up behind in two of the three.</p>
+  <div class="scen">
+    <div class="sc m"><div class="if">If Mike wins</div><div class="score">5-3</div><div class="what">Back to back</div><p>Andy, Dec. 1: &#8220;And so Mike has four championships. I have three. And I don&#8217;t like that. But if he has five and I have three, I will need a new job.&#8221;</p></div>
+    <div class="sc a"><div class="if">If Andy wins</div><div class="score">4-4</div><div class="what">22 wins buys a tie</div><p>Andy, Dec. 1: &#8220;I do plan on winning the title to make this all not a problem.&#8221;</p></div>
+    <div class="sc o"><div class="if">If anyone else wins</div><div class="score">4-3</div><div class="what">Andy would take it</div><p>Andy, Dec. 1: &#8220;If Al Borland manages to skirt his way through and he gets a second title.&#8221; Al is in the bracket, skirting.</p></div>
+  </div>
+  <div class="road r6">
+    <h4>The Road From Week 14</h4>
+    <div class="rline">
+      <div class="stop ad"><b>Andy &#183; This week</b>Pass The Sticks (20-6). He needs nothing.</div>
+      <div class="stop"><b>Week 15</b>Bye. A full week to think about Mike.</div>
+      <div class="stop final"><b>Week 17 &#183; The Final</b><span>Andy: please not Mike.</span><span>Mike: Andy, ideally.</span></div>
+      <div class="stop rv"><b>Week 15</b>Bye, if Jason wins.</div>
+      <div class="stop mk rv"><b>Mike &#183; This week</b>AZL Urban Legends (10-16), plus Jason&#8217;s score.</div>
+    </div>
+    <p class="note">They sit on opposite sides and can only meet in the final. First round as it stands: Pass The Sticks vs. Ginger Beards, Oscar Mayer Winners vs. Al&#8217;s Birds &amp; Curds.</p>
+  </div>
+  <div class="six"><h4>Six of Andy&#8217;s Players vs. All of Mike&#8217;s <span>Points as starters, Weeks 1 to 13.</span></h4>
+    <div class="srow ad"><div class="sl0"><small>Andy&#8217;s six</small><b>1,536.6</b></div><div class="trk"><div class="bar" style="width:96.08%"><i style="flex:353.4"><b>Gibbs</b>353.4</i><i style="flex:327.2"><b>Allen</b>327.2</i><i style="flex:247.7"><b>Lamb</b>247.7</i><i style="flex:220.8"><b>Walker III</b>220.8</i><i style="flex:197.0"><b>Irving</b>197.0</i><i style="flex:190.5"><b>St. Brown</b>190.5</i></div></div></div>
+    <div class="srow mk"><div class="sl0"><small>Mike&#8217;s whole team</small><b>1,599.2</b></div><div class="trk"><div class="bar"><i style="flex:294.8"><b>Dak</b>294.8</i><i style="flex:237.4"><b>Bijan</b>237.4</i><i style="flex:195.6"><b>Chase</b>195.6</i><i style="flex:149.1"><b>Flowers</b>149.1</i><i style="flex:137.6"><b>Brown</b>137.6</i><i class="sl" style="flex:89.4"></i><i class="sl" style="flex:84.7"></i><i class="sl" style="flex:72.2"></i><i class="sl" style="flex:66.4"></i><i class="sl" style="flex:43.0"></i><i class="sl" style="flex:36.4"></i><i class="sl" style="flex:36.22"></i><i class="sl" style="flex:24.6"></i><i class="sl" style="flex:24.4"></i><i class="sl" style="flex:19.9"></i><i class="sl" style="flex:19.0"></i><i class="sl" style="flex:15.1"></i><i class="sl" style="flex:14.8"></i><i class="sl" style="flex:14.2"></i><i class="sl" style="flex:13.0"></i><i class="sl" style="flex:7.0"></i><i class="sl" style="flex:4.0"></i><i class="sl" style="flex:2.4"></i><i class="sl" style="flex:2.0"></i></div><div class="brk"><span style="flex:1014.5"></span><span class="bk" style="flex:584.7">and 19 more starters, 584.7 points between them</span></div></div></div>
+    <p class="sfn"><b>Mike wins by 62.6.</b> It took every man he had. That is 24 starters. One was the Raiders defense, which scored minus 2.</p>
+  </div>
+  <div class="b7">
+  <div class="trophy t6"><h4>The Trophy Case <span>Titles, all time.</span></h4>
+    <div class="trow mk"><div class="nm">Mike</div><div class="rings"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="rg gh">?</span></div><div class="ct">4 <small>Fifth on layaway</small></div></div>
+    <div class="trow ad"><div class="nm">Andy</div><div class="rings"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span class="rg gh">?</span></div><div class="ct">3 <small>Lent one to Al in 2024</small></div></div>
+    <div class="trow"><div class="nm">Jason</div><div class="rings"><span class="rg"></span><span class="rg"></span></div><div class="ct">2 <small>Wants the top pick</small></div></div>
+    <div class="trow"><div class="nm">Al</div><div class="rings"><span class="rg"></span><span class="rg gh">?</span></div><div class="ct">1 <small>In the bracket</small></div></div>
+  </div>
+  <div class="tb7"><h4>The Toilet Bowl <span>The other bracket, as it stands.</span></h4>
+    <p class="tq">Andy, Dec. 2: &#8220;In our league we have the bottom four teams that are in a four-team tournament, a toilet bowl tournament, to win the number one pick.&#8221;</p>
+    <table>
+      <tr><td>9</td><td>Grumpy Old Trolls</td><td>9-17</td><td>Accused of tanking. Page 6.</td></tr>
+      <tr><td>10</td><td>Minty Fresh Aquafish</td><td>5-21</td><td>Beat Jason in his tank game</td></tr>
+      <tr class="jz"><td>11</td><td>Dead Ringers <i>Jason</i></td><td>4-22</td><td>Lost one on purpose. Page 5.</td></tr>
+      <tr><td>12</td><td>RAGIN CaJuN</td><td>1-25</td><td>Did it the honest way</td></tr>
+    </table>
+    <p class="tk">The top pick goes to the team that wins this. Jason will need two wins in a row. He has four all year.</p>
+  </div>
+  </div>
+  <div class="rules7"><b>Rules Desk, Dec. 9</b>A listener asked if a commissioner can change rules with no vote. Andy said the League of Record votes, unless the show needs something changed. <em>&#8220;I don&#8217;t know if it&#8217;s tyranny or not but pretty close.&#8221;</em></div>
+  <div class="folio"><span>The Ledger</span><span>Page 4</span></div>
+</section>
+
+<!-- PAGE 5: SCOREBOARD -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="runhead"><span class="l">The Scoreboard</span><span>The Ledger &#183; League of Record &#183; Week 13 Recap</span></div>
+  <div class="toprow">
+  <div class="gow"><div class="gk">Closest Game of the Week</div>
+    <div class="gs"><div class="gt w"><span>Barro&#8217;s McLemonade</span><small>Mike</small><b>97.62</b></div><div class="vs mg"><small>Won by</small><b>22.00</b></div><div class="gt"><span>Dead Ringers</span><small>Jason</small><b>75.62</b></div></div>
+    <p>The other five games were decided by 30 or more. Now Mike&#8217;s bye may ride on Jason beating Ginger Beards.</p>
+    <p class="gq">&#8220;If me and you face off in the title game, one, Jason will be miserable.&#8221;<span>Andy to Mike, Dec. 8, 2026</span></p></div>
+  <div class="wanted"><i class="nail"></i><i class="nail r"></i>
+    <div class="ww">WANTED</div>
+    <div class="wsub">Dead Ringers or Alive</div>
+    <div class="mug sk"><span class="skl">Police sketch</span><div class="face"><span class="ey">4</span><span class="ns">-</span><span class="ey">22</span><i class="mo"></i></div><span class="skn">Witness only got his record.</span></div>
+    <div class="wname">Jason Moore</div>
+    <p>For one win over Ginger Beards. Has confessed to losing one on purpose.</p>
+    <div class="rew"><small>Reward</small>Mike Keeps His Bye</div>
+  </div>
+  </div>
+  <div class="sb">
+    <div class="strips"><h4>Week 13 Results</h4><div class="strip"><div class="sw"><span>Red Rage</span><b>151.38</b></div><div class="sl"><span>RAGIN CaJuN</span><b>89.66</b></div><p>Josh Allen 30.28. RAGIN CaJuN is 1-25.</p></div><div class="strip"><div class="sw"><span>Jedi Dad Tricks</span><b>170.82</b></div><div class="sl"><span>Pass The Sticks</span><b>88.36</b></div><p>Brock Purdy 39.32. The week&#8217;s top score came from the 7th place team.</p></div><div class="strip"><div class="sw"><span>Barro&#8217;s McLemonade</span><b>97.62</b></div><div class="sl"><span>Dead Ringers</span><b>75.62</b></div><p>Mike cleared the median by 3.66. Ja&#8217;Marr Chase 23.2.</p></div><div class="strip"><div class="sw"><span>AZL Urban Legends</span><b>116.88</b></div><div class="sl"><span>Ginger Beards</span><b>86.66</b></div><p>Kirk Cousins scored 31.08 in the year 2026. Ginger Beards lose the division lead.</p></div><div class="strip"><div class="sw"><span>Oscar Mayer Winners</span><b>138.74</b></div><div class="sl"><span>Grumpy Old Trolls</span><b>90.30</b></div><p>Justin Jefferson 36.4. Saquon 26.6.</p></div><div class="strip"><div class="sw"><span>Birds &amp; Curds</span><b>108.46</b></div><div class="sl"><span>Minty Fresh Aquafish</span><b>69.28</b></div><p>Al cruises on Jordan Love&#8217;s 33.66. The Aquafish scored 69.28. Nobody said nice.</p></div><div class="median">League median: 93.96. Above it counts as a second win.</div></div>
+    <div class="standings"><h4>Standings After Week 13</h4><table><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th></tr><tr class="s1"><td>1</td><td>Red Rage <i>Andy</i></td><td>22-4</td><td>2,040.8</td></tr><tr class=""><td>2</td><td>Pass The Sticks</td><td>20-6</td><td>1,791.9</td></tr><tr class="s2"><td>3</td><td>Barro&#8217;s McLemonade <i>Mike</i></td><td>19-7</td><td>1,599.2</td></tr><tr class=""><td>4</td><td>Ginger Beards</td><td>18-8</td><td>1,660.7</td></tr><tr class=""><td>5</td><td>Birds &amp; Curds <i>Al</i></td><td>16-10</td><td>1,632.9</td></tr><tr class=""><td>6</td><td>Oscar Mayer Winners</td><td>16-10</td><td>1,625.9</td></tr><tr class=""><td>7</td><td>Jedi Dad Tricks</td><td>16-10</td><td>1,583.8</td></tr><tr class=""><td>8</td><td>AZL Urban Legends</td><td>10-16</td><td>1,285.0</td></tr><tr class=""><td>9</td><td>Grumpy Old Trolls</td><td>9-17</td><td>1,295.7</td></tr><tr class=""><td>10</td><td>Minty Fresh Aquafish</td><td>5-21</td><td>1,121.2</td></tr><tr class="jz"><td>11</td><td>Dead Ringers <i>Jason</i></td><td>4-22</td><td>1,027.8</td></tr><tr class=""><td>12</td><td>RAGIN CaJuN</td><td>1-25</td><td>1,049.2</td></tr></table><p class="key"><span class="k1"></span> Andy &#160; <span class="k2"></span> Mike &#160; Record counts head to head plus the median. Byes go to division winners. Jason has fewer points than the 1-25 team.</p></div>
+  </div>
+  <div class="tank"><div class="tl">Tank Report <span>Dead Ringers, Week 11. Jason confessed on Dec. 9.</span></div>
+    <div class="tq"><p>&#8220;There was a game I really needed to lose&#8221;</p><small>So he benched David Montgomery, back from injury. Three men he did start scored 0.9 between them.</small><p>&#8220;He did very well on my bench and I lost yay&#8221;</p><div class="who">Jason Moore, Dec. 9, 2026</div></div>
+    <div class="tm"><div><span>Dead Ringers</span><b>57.50</b></div><div><span>Minty Fresh Aquafish</span><b>75.28</b></div><div><span>Montgomery, benched</span><b>16.5</b></div><div class="tt"><span>If Montgomery starts</span><b>74.00</b></div><div class="tt2"><span>Result</span><b>LOSES BY 1.28</b></div></div>
+    <div class="tv"><b>Tank<br>Not<br>Needed</b></div>
+  </div>
+  <div class="stars"><h4>Week 13 Top Starters</h4><table><tr><td>1</td><td>Brock Purdy</td><td><i>Jedi Dad Tricks</i></td><td>39.32</td></tr><tr><td>2</td><td>Justin Jefferson</td><td><i>Oscar Mayer Winners</i></td><td>36.40</td></tr><tr><td>3</td><td>Jordan Love</td><td><i>Birds &amp; Curds</i></td><td>33.66</td></tr><tr class="gap"><td colspan="4">Keep going to find the two teams with byes</td></tr><tr><td>7</td><td>Josh Allen</td><td><i>Red Rage&#8217;s best starter</i></td><td>30.28</td></tr><tr class="mk"><td>13</td><td>Ja&#8217;Marr Chase</td><td><i>Barro&#8217;s McLemonade&#8217;s best starter, tied with Tyler Allgeier</i></td><td>23.20</td></tr></table></div>
+  <div class="folio"><span>The Ledger</span><span>Page 5</span></div>
+</section>
+
+<!-- PAGE 6: THE DESK -->
+<section class="page">
+  <div class="frame"></div>
+  <div class="runhead"><span class="l">The Desk</span><span>The Ledger &#183; League of Record &#183; Trades and Waivers</span></div>
+  <h2 class="hed p3hed" style="font-size:48px">Jason&#8217;s Running Back Is &#8220;TBD&#8221;</h2>
+  <p class="p3dek">David Montgomery went on IR on Dec. 9. Jason&#8217;s $120 was already gone. He kept the receipt.</p>
+  <div class="desk">
+    <div class="timeline"><div class="deal"><div class="dh"><span>Wed, Nov. 18</span>Al goes shopping</div><div class="dc"><div><b>Birds &amp; Curds (Al) get</b><ul><li>Jayden Daniels</li><li>George Pickens</li><li>Breece Hall</li><li>Kyle Monangai</li><li>2027 6th, $35 FAAB</li></ul></div><div><b>Grumpy Old Trolls get</b><ul><li>Quinshon Judkins</li><li>Garrett Wilson</li><li>Bryce Young</li><li>Al&#8217;s 2027 4th</li></ul></div></div><p class="dn">Al went shopping and came home with four players, a pick and $35 more than he left with.</p></div><div class="deal"><div class="dh"><span>Wed, Nov. 18</span>Deebo goes to the Trolls</div><div class="dc"><div><b>Barro&#8217;s McLemonade (Mike) get</b><ul><li>Browns D/ST</li><li>Trolls 2027 7th</li></ul></div><div><b>Grumpy Old Trolls get</b><ul><li>Deebo Samuel Sr.</li><li>Mike&#8217;s 2027 11th</li></ul></div></div><p class="dn">The Trolls are in the race for the top pick. Andy, Dec. 2: &#8220;They traded for Deebo and then they go no no no we traded for Deebo to lose.&#8221;</p></div><div class="deal"><div class="dh"><span>Tue, Nov. 24</span>Andy buys a piece of Mike</div><div class="dc"><div><b>Red Rage (Andy) get</b><ul><li>Carnell Tate</li><li>Mike&#8217;s 2027 4th round pick</li></ul></div><div><b>Dead Ringers (Jason) get</b><ul><li>Colston Loveland</li><li>Jared Goff</li><li>a 2027 11th</li></ul></div></div><p class="dn">On Dec. 1, Andy asked Jason if he was proud of their trades. Jason: &#8220;Super proud because I&#8217;m part of a championship.&#8221;</p></div><div class="deal"><div class="dh"><span>Wed, Nov. 25</span>Mike&#8217;s deadline deal</div><div class="dc"><div><b>Barro&#8217;s McLemonade (Mike) get</b><ul><li>T.J. Hockenson</li></ul></div><div><b>Oscar Mayer Winners get</b><ul><li>$15 FAAB</li></ul></div></div><p class="dn">His tight ends scored 4.3, 6.8 and 2.4 in Weeks 9 to 11. Hockenson: 15.8 for $15.</p></div></div>
+    <div class="deskside">
+      <div class="rcpt"><div class="rh">DEAD RINGERS<span>Jason Moore, owner</span></div>
+      <div class="rl"><span>FAAB, start of year</span><b>$120</b></div>
+      <div class="rl"><span>FAAB spent</span><b>$120</b></div>
+      <div class="rl"><span>RB2, Week 14</span><b>TBD</b></div>
+      <div class="rl"><span>Chimere Dike, cut</span><b>x2</b></div>
+      <div class="rl"><span>Record</span><b>4-22</b></div>
+      <div class="rl rt"><span>Cost per win</span><b>$30.00</b></div>
+      <div class="rl rt"><span>FAAB left</span><b>$0</b></div>
+      <div class="rf">NO REFUNDS</div></div>
+      <div class="tally"><h4>Trades in 2026</h4><table>
+        <tr class="ad"><td>Red Rage (Andy)</td><td>12</td></tr>
+        <tr><td>Grumpy Old Trolls</td><td>10</td></tr>
+        <tr><td>AZL Urban Legends</td><td>10</td></tr>
+        <tr><td>Dead Ringers (Jason)</td><td>8</td></tr>
+        <tr><td>Birds &amp; Curds (Al)</td><td>8</td></tr>
+        <tr class="mk"><td>Barro&#8217;s McLemonade (Mike)</td><td>4</td></tr>
+      </table><p class="fn">41 trades in all. One of Andy&#8217;s 12 gets a review below.</p></div>
+    </div>
+  </div>
+  <div class="wire"><h4>The Wire, Week 13</h4>
+    <div class="wcols">
+      <div class="wi ad"><span class="wk">Bought Gibbs insurance</span><b>Andy</b><p>Dropped Sione Vaki for Sean Tucker ($5) on Dec. 3. Then Gibbs scored 22.7 and got hurt. Andy, Dec. 7: &#8220;I pretty much had a heart attack yesterday when Jahmyr Gibbs went into the blue tent.&#8221; On Dec. 9 he paid $20 to get Vaki back.</p></div>
+      <div class="wi mk"><span class="wk">Added Cam Ward</span><b>Mike</b><p>Shough is out with a shoulder injury. Mike grabbed Cam Ward for $8. He also paid $11 for Tank Bigsby, who is now on IR.</p></div>
+      <div class="wi"><span class="wk">Starting running back: TBD</span><b>Jason</b><p>Jason, Dec. 9: &#8220;I will be starting Corey Kiner and TBD waiver pickup.&#8221; Kiner scored 2.2 on his bench last week. Jason also added Chimere Dike on Dec. 2 and cut him again the next day.</p></div>
+    </div>
+  </div>
+
+  <div class="closer c6 c7">
+    <div class="faab"><h4>FAAB Left</h4><div class="fr"><span>Andy</span><b>$10</b></div><div class="fr"><span>Mike</span><b>$3</b></div><div class="fr"><span>Jason</span><b>$0</b></div></div>
+    <div class="cmp7"><span class="k7">First place files a complaint</span><p class="q">&#8220;You would have definitely spent your league-leading amount of fab on a tight end like Hunter Henry or Sam Roush.&#8221;</p><p><b>Andy, Dec. 3.</b> His tight end, Harold Fannin Jr., got hurt right after waivers ran. Roush went to Minty Fresh Aquafish and scored 0.0. Fannin scored 8.6 for Andy.</p></div>
+    <div class="rev7"><div class="rh"><span>Tucker Kraft, TE</span><span class="st">&#9733;<i>&#9733;&#9733;&#9733;&#9733;</i></span></div><p class="rq">&#8220;Hey, guess what? Tucker Kraft&#8217;s still not good. Two for 17. Useless. Useless. I mean, truly useless.&#8221;</p><div class="vb">Andy Holloway &#183; Dec. 7, 2026 &#183; Verified buyer</div><ul><li><b>Bought</b> Sept. 18. On X: &#8220;the league is UPSET&#8221;</li><li><b>Used</b> 8 starts for Red Rage, 63.8 points</li><li><b>Now with</b> RAGIN CaJuN</li><li><b>Week 13</b> 2.7 points, against Andy</li></ul></div>
+  </div>
+  <div class="folio"><span>The Ledger</span><span>Page 6</span></div>
+</section>
+
+</body>
+</html>
